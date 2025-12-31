@@ -256,7 +256,7 @@ vercel
 
 ## 📄 许可证
 
-MIT License - 自由使用和修改
+Apache License 2.0 - 自由使用和修改
 
 ---
 
