@@ -1,0 +1,29 @@
+{
+  "name": "qingzhengzhuyu-ai-portfolio",
+  "version": "2.0.0",
+  "description": "清蒸煮鱼的AI作品集 - 自然风格的个人作品展示网站",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server -p 8000 -o",
+    "preview": "npx http-server -p 8000",
+    "start": "npx http-server -p 8000 -o"
+  },
+  "keywords": [
+    "portfolio",
+    "AI",
+    "showcase",
+    "nature-theme",
+    "responsive",
+    "vanta.js",
+    "清蒸煮鱼"
+  ],
+  "author": "清蒸煮鱼 (samanthawong0323@outlook.com)",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/qingzhengzhuyu-portfolio"
+  }
+}

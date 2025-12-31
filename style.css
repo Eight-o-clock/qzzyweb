@@ -1,0 +1,994 @@
+/* ==================== 全局样式 ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* 自然风格颜色变量 */
+    --primary-green: #66bb6a;
+    --secondary-green: #43a047;
+    --light-green: #81c784;
+    --forest-green: #2e7d32;
+    --sage-green: #8fbc8f;
+    --mint: #98d8c8;
+    --cream: #f7f4e9;
+    --earth-brown: #8d6e63;
+
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --card-border: rgba(102, 187, 106, 0.2);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.85);
+
+    /* 阴影 */
+    --nature-shadow: 0 8px 32px rgba(46, 125, 50, 0.3);
+    --glow-shadow: 0 0 20px rgba(102, 187, 106, 0.4),
+                    0 0 40px rgba(67, 160, 71, 0.2);
+}
+
+body {
+    font-family: 'Segoe UI', 'Microsoft YaHei', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-primary);
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #1a3a2e 0%, #0d1f1a 100%);
+    line-height: 1.6;
+}
+
+/* ==================== 动画背景 ==================== */
+#vanta-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* ==================== 四叶草装饰 ==================== */
+.clover-decoration {
+    position: fixed;
+    font-size: 3rem;
+    opacity: 0.4;
+    z-index: 0;
+    animation: float-rotate 20s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.clover-1 {
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.clover-2 {
+    top: 60%;
+    right: 8%;
+    animation-delay: 5s;
+}
+
+.clover-3 {
+    bottom: 15%;
+    left: 10%;
+    animation-delay: 10s;
+}
+
+/* ==================== 藤蔓边框装饰 ==================== */
+.vine-corner {
+    position: absolute;
+    font-size: 3rem;
+    opacity: 0.6;
+    z-index: 10;
+    pointer-events: none;
+    animation: vine-wiggle 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgba(102, 187, 106, 0.5));
+}
+
+.top-left-vine {
+    top: -10px;
+    left: -10px;
+    transform-origin: top left;
+}
+
+.top-right-vine {
+    top: -10px;
+    right: -10px;
+    transform: scaleX(-1);
+    transform-origin: top right;
+}
+
+.bottom-left-vine {
+    bottom: -10px;
+    left: -10px;
+    transform: scaleY(-1);
+    transform-origin: bottom left;
+}
+
+.bottom-right-vine {
+    bottom: -10px;
+    right: -10px;
+    transform: scale(-1, -1);
+    transform-origin: bottom right;
+}
+
+@keyframes vine-wiggle {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-3deg);
+    }
+    75% {
+        transform: rotate(3deg);
+    }
+}
+
+/* 针对四个角镜像变换的藤蔓 */
+.top-right-vine {
+    animation: vine-wiggle-mirror 3s ease-in-out infinite;
+}
+
+.bottom-left-vine {
+    animation: vine-wiggle-mirror-2 3s ease-in-out infinite;
+}
+
+.bottom-right-vine {
+    animation: vine-wiggle-mirror-3 3s ease-in-out infinite;
+}
+
+@keyframes vine-wiggle-mirror {
+    0%, 100% {
+        transform: scaleX(-1) rotate(0deg);
+    }
+    25% {
+        transform: scaleX(-1) rotate(-3deg);
+    }
+    75% {
+        transform: scaleX(-1) rotate(3deg);
+    }
+}
+
+@keyframes vine-wiggle-mirror-2 {
+    0%, 100% {
+        transform: scaleY(-1) rotate(0deg);
+    }
+    25% {
+        transform: scaleY(-1) rotate(-3deg);
+    }
+    75% {
+        transform: scaleY(-1) rotate(3deg);
+    }
+}
+
+@keyframes vine-wiggle-mirror-3 {
+    0%, 100% {
+        transform: scale(-1, -1) rotate(0deg);
+    }
+    25% {
+        transform: scale(-1, -1) rotate(-3deg);
+    }
+    75% {
+        transform: scale(-1, -1) rotate(3deg);
+    }
+}
+
+/* ==================== 花朵装饰 ==================== */
+.flower-decoration {
+    position: fixed;
+    font-size: 2.5rem;
+    opacity: 0.5;
+    z-index: 0;
+    pointer-events: none;
+    animation: flower-bloom 4s ease-in-out infinite;
+}
+
+.flower-1 {
+    top: 20%;
+    right: 15%;
+    animation-delay: 0s;
+}
+
+.flower-2 {
+    top: 70%;
+    left: 20%;
+    animation-delay: 1s;
+}
+
+.flower-3 {
+    bottom: 25%;
+    right: 10%;
+    animation-delay: 2s;
+}
+
+.flower-4 {
+    top: 40%;
+    left: 8%;
+    animation-delay: 3s;
+}
+
+@keyframes flower-bloom {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.4;
+    }
+    50% {
+        transform: scale(1.2) rotate(10deg);
+        opacity: 0.6;
+    }
+}
+
+/* ==================== 飘落的叶子 ==================== */
+.falling-leaf {
+    position: fixed;
+    font-size: 2rem;
+    opacity: 0.6;
+    z-index: 0;
+    pointer-events: none;
+    animation: leaf-fall 15s linear infinite;
+}
+
+.leaf-1 {
+    top: -50px;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.leaf-2 {
+    top: -50px;
+    left: 50%;
+    animation-delay: 5s;
+}
+
+.leaf-3 {
+    top: -50px;
+    right: 20%;
+    animation-delay: 10s;
+}
+
+@keyframes leaf-fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes float-rotate {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.3;
+    }
+    25% {
+        transform: translateY(-20px) rotate(90deg);
+        opacity: 0.5;
+    }
+    50% {
+        transform: translateY(-10px) rotate(180deg);
+        opacity: 0.4;
+    }
+    75% {
+        transform: translateY(-30px) rotate(270deg);
+        opacity: 0.6;
+    }
+}
+
+/* ==================== 主容器 ==================== */
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* ==================== 个人信息区域 ==================== */
+.profile-section {
+    text-align: center;
+    margin-bottom: 80px;
+    padding: 60px 20px;
+    background: rgba(46, 125, 50, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 30px;
+    border: 2px solid var(--card-border);
+    position: relative;
+    overflow: visible;
+}
+
+.avatar-container {
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+    animation: gentle-float 4s ease-in-out infinite;
+}
+
+@keyframes gentle-float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* 头像周围的叶子环 */
+.leaf-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 180px;
+    height: 180px;
+    transform: translate(-50%, -50%);
+    border: 3px dashed var(--primary-green);
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: rotate-ring 30s linear infinite;
+}
+
+@keyframes rotate-ring {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+.avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid var(--primary-green);
+    box-shadow: 0 0 30px rgba(102, 187, 106, 0.6),
+                0 0 60px rgba(67, 160, 71, 0.3);
+    object-fit: cover;
+    transition: all 0.4s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.avatar:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px rgba(102, 187, 106, 0.8),
+                0 0 80px rgba(67, 160, 71, 0.5);
+}
+
+/* ==================== 自然风格标题 ==================== */
+.nature-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin: 20px 0;
+    background: linear-gradient(
+        120deg,
+        var(--primary-green),
+        var(--light-green),
+        var(--mint),
+        var(--primary-green)
+    );
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: nature-gradient 4s ease infinite;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    text-shadow: 0 0 30px rgba(102, 187, 106, 0.3);
+}
+
+/* Powered by AI 徽章 */
+.powered-badge {
+    display: inline-block;
+    font-size: 1rem;
+    font-weight: 700;
+    background: #2e7d32 !important;
+    color: #ffffff !important;
+    padding: 10px 20px;
+    border-radius: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    animation: badge-pulse 2s ease-in-out infinite;
+    position: relative;
+    top: -10px;
+    border: 2px solid #ffffff;
+    letter-spacing: 1px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* 重置标题的文字渐变效果 */
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+@keyframes badge-pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 4px 15px rgba(102, 187, 106, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(102, 187, 106, 0.6);
+    }
+}
+
+@keyframes nature-gradient {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.leaf-left, .leaf-right {
+    font-size: 2.5rem;
+    display: inline-block;
+    animation: leaf-dance 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(102, 187, 106, 0.5));
+}
+
+.leaf-right {
+    animation-delay: 1.5s;
+}
+
+@keyframes leaf-dance {
+    0%, 100% {
+        transform: rotate(-10deg) translateY(0);
+    }
+    50% {
+        transform: rotate(10deg) translateY(-5px);
+    }
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    animation: fade-in 1.5s ease;
+}
+
+.motto {
+    font-size: 1.2rem;
+    color: var(--mint);
+    margin-bottom: 30px;
+    font-weight: 500;
+    animation: fade-in 2s ease;
+    letter-spacing: 1px;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== 联系信息 ==================== */
+.contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    padding: 12px 24px;
+    background: rgba(102, 187, 106, 0.15);
+    border-radius: 25px;
+    border: 2px solid var(--card-border);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-item::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: linear-gradient(to top, var(--primary-green), transparent);
+    transition: height 0.3s ease;
+    opacity: 0.2;
+}
+
+.contact-item:hover::before {
+    height: 100%;
+}
+
+.contact-item:hover {
+    background: rgba(102, 187, 106, 0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(102, 187, 106, 0.4);
+    border-color: var(--primary-green);
+}
+
+.contact-item .icon {
+    font-size: 1.3rem;
+}
+
+.contact-item a {
+    color: var(--mint);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.contact-item a:hover {
+    color: var(--light-green);
+}
+
+/* ==================== 作品展示区域 ==================== */
+.works-section {
+    margin-top: 60px;
+}
+
+.category-section {
+    margin-bottom: 80px;
+    position: relative;
+    padding: 40px;
+    background: rgba(46, 125, 50, 0.05);
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    overflow: visible;
+}
+
+.category-title {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: linear-gradient(90deg, var(--primary-green), var(--light-green), var(--mint));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+}
+
+.category-title .icon {
+    font-size: 2.5rem;
+    filter: drop-shadow(0 0 15px rgba(102, 187, 106, 0.6));
+}
+
+.vine-decoration {
+    font-size: 2rem;
+    animation: vine-grow 2s ease-in-out infinite;
+}
+
+@keyframes vine-grow {
+    0%, 100% {
+        transform: scaleY(1);
+    }
+    50% {
+        transform: scaleY(1.1);
+    }
+}
+
+/* ==================== 视频网格 ==================== */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.video-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid var(--card-border);
+    transition: all 0.4s ease;
+    box-shadow: var(--nature-shadow);
+    position: relative;
+}
+
+/* 视频卡片上的植物装饰 */
+.plant-decoration {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0;
+    transition: all 0.5s ease;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.plant-1 {
+    top: -10px;
+    left: 10px;
+}
+
+.plant-2 {
+    bottom: -10px;
+    right: 10px;
+}
+
+.video-card:hover .plant-decoration {
+    opacity: 0.8;
+    animation: plant-grow 0.6s ease forwards;
+}
+
+@keyframes plant-grow {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.3) rotate(180deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(360deg);
+        opacity: 0.8;
+    }
+}
+
+.video-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 50px rgba(102, 187, 106, 0.5),
+                0 0 40px rgba(129, 199, 132, 0.3);
+    border-color: var(--primary-green);
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 宽高比 */
+    height: 0;
+    overflow: hidden;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ==================== 卡片网格 ==================== */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.work-card {
+    text-decoration: none;
+    color: var(--text-primary);
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 40px 30px;
+    border: 2px solid var(--card-border);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--nature-shadow);
+}
+
+.work-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg,
+        rgba(102, 187, 106, 0.1) 0%,
+        rgba(67, 160, 71, 0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.work-card:hover::before {
+    opacity: 1;
+}
+
+/* 卡片角落的叶子装饰 */
+.leaf-corner {
+    position: absolute;
+    font-size: 1.8rem;
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    pointer-events: none;
+}
+
+.leaf-corner.top-left {
+    top: -20px;
+    left: -20px;
+}
+
+.leaf-corner.bottom-right {
+    bottom: -20px;
+    right: -20px;
+}
+
+.work-card:hover .leaf-corner.top-left {
+    opacity: 1;
+    top: 10px;
+    left: 10px;
+    animation: leaf-rotate 1s ease infinite;
+}
+
+.work-card:hover .leaf-corner.bottom-right {
+    opacity: 1;
+    bottom: 10px;
+    right: 10px;
+    animation: leaf-rotate 1s ease infinite reverse;
+}
+
+@keyframes leaf-rotate {
+    0%, 100% {
+        transform: rotate(-5deg);
+    }
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+.work-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(102, 187, 106, 0.6),
+                0 0 50px rgba(129, 199, 132, 0.4);
+    border-color: var(--primary-green);
+}
+
+.card-content {
+    position: relative;
+    z-index: 1;
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    display: inline-block;
+    animation: icon-bounce 2s ease infinite;
+}
+
+@keyframes icon-bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.work-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, var(--primary-green), var(--light-green));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.work-card p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.card-link {
+    display: inline-block;
+    color: var(--mint);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.work-card:hover .card-link {
+    color: var(--light-green);
+    transform: translateX(5px);
+}
+
+/* ==================== 页脚 ==================== */
+.footer {
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 80px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    border-top: 2px solid var(--card-border);
+    position: relative;
+}
+
+.footer::before {
+    content: '🌱';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    background: linear-gradient(135deg, #1a3a2e 0%, #0d1f1a 100%);
+    padding: 5px 15px;
+}
+
+/* ==================== 响应式设计 ==================== */
+@media (max-width: 768px) {
+    .nature-title {
+        font-size: 2.2rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .powered-badge {
+        font-size: 0.75rem;
+        padding: 6px 12px;
+        top: 0;
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+    }
+
+    .motto {
+        font-size: 1rem;
+    }
+
+    .category-title {
+        font-size: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .category-section {
+        padding: 30px 20px;
+    }
+
+    .contact-info {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .profile-section {
+        padding: 40px 15px;
+        margin-bottom: 40px;
+    }
+
+    .avatar {
+        width: 120px;
+        height: 120px;
+    }
+
+    .leaf-ring {
+        width: 150px;
+        height: 150px;
+    }
+
+    .clover-decoration,
+    .flower-decoration {
+        font-size: 2rem;
+    }
+
+    .vine-corner {
+        font-size: 2.5rem;
+    }
+
+    .falling-leaf {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .nature-title {
+        font-size: 1.8rem;
+    }
+
+    .powered-badge {
+        font-size: 0.65rem;
+        padding: 5px 10px;
+    }
+
+    .leaf-left, .leaf-right {
+        font-size: 1.5rem;
+    }
+
+    .motto {
+        font-size: 0.9rem;
+    }
+
+    .category-title {
+        font-size: 1.5rem;
+    }
+
+    .category-section {
+        padding: 25px 15px;
+    }
+
+    .work-card {
+        padding: 30px 20px;
+    }
+
+    .card-icon {
+        font-size: 2.5rem;
+    }
+
+    .vine-corner {
+        font-size: 2rem;
+    }
+
+    /* 在小屏幕上减少装饰元素 */
+    .flower-decoration,
+    .falling-leaf {
+        display: none;
+    }
+}
+
+/* ==================== 滚动条样式 ==================== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(26, 58, 46, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--primary-green), var(--forest-green));
+    border-radius: 10px;
+    border: 2px solid rgba(26, 58, 46, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--light-green), var(--primary-green));
+}
+
+/* ==================== 选择文本样式 ==================== */
+::selection {
+    background: var(--primary-green);
+    color: white;
+}
+
+::-moz-selection {
+    background: var(--primary-green);
+    color: white;
+}
+
+/* ==================== 加载动画 ==================== */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.loading {
+    animation: pulse 2s ease infinite;
+}
